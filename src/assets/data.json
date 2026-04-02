@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Noise-Cancelling Headphones",
+    "price": 79.99,
+    "description": "Experience crystal-clear audio with our premium wireless headphones. Features active noise cancellation, 30-hour battery life, and ultra-comfortable over-ear cushions. Perfect for travel, work, or immersive listening.",
+    "url": "https://as2.ftcdn.net/v2/jpg/05/81/81/35/1000_F_581813566_e4ywdbkTYvxMbcDOL6ejx5WcYdySQeZj.webp",
+    "category": "electronics",
+    "quantity": 50
+  },
+  {
+    "id": 2,
+    "name": "Men's Running Sneakers",
+    "price": 64.99,
+    "description": "Engineered for performance, these lightweight running sneakers feature responsive cushioning, breathable mesh upper, and durable rubber outsole. Ideal for daily training, jogging, or casual wear.",
+    "url": "https://as2.ftcdn.net/v2/jpg/18/57/46/99/1000_F_1857469983_NlBnNuLWnu4Vq9HK38PPoHR4jvEt8JeJ.webp",
+    "category": "clothing",
+    "quantity": 30
+  },
+  {
+    "id": 3,
+    "name": "Ceramic Mug Set (Set of 4)",
+    "price": 34.99,
+    "description": "Elevate your morning routine with our hand-glazed ceramic mugs. Each set includes 4 mugs in complementary earth tones. Microwave and dishwasher safe. Capacity: 12 oz each.",
+    "url": "https://as2.ftcdn.net/v2/jpg/18/89/58/01/1000_F_1889580174_uLcXJbGTg7DShPEReB9I2YiTc1KHEU0V.jpg",
+    "category": "home",
+    "quantity": 75
+  },
+  {
+    "id": 4,
+    "name": "JavaScript: The Complete Guide",
+    "price": 29.99,
+    "description": "Master modern JavaScript from fundamentals to advanced concepts. Covers ES6+, async/await, closures, prototypes, and design patterns. Includes 500+ exercises and real-world projects.",
+    "url": "https://as1.ftcdn.net/v2/jpg/14/95/89/62/1000_F_1495896202_xfHhCfczyOFyAvELgqk0ZQTQWU78PcWU.jpg",
+    "category": "books",
+    "quantity": 100
+  },
+  {
+    "id": 5,
+    "name": "Mechanical Keyboard RGB",
+    "price": 119.99,
+    "description": "Professional-grade mechanical keyboard with tactile blue switches, per-key RGB backlighting, and aluminum frame. Anti-ghosting, N-key rollover, and a detachable USB-C cable make it perfect for power users.",
+    "url": "https://as2.ftcdn.net/v2/jpg/19/36/62/73/1000_F_1936627312_hVCp8qCvAcPGcuIfkIWABwMKHUf7f9Er.jpg",
+    "category": "electronics",
+    "quantity": 20
+  },
+  {
+    "id": 6,
+    "name": "Women's Linen Tote Bag",
+    "price": 24.99,
+    "description": "Sustainably crafted from 100% natural linen, this spacious tote is perfect for groceries, beach days, or daily commutes. Features reinforced handles, inner pocket, and a zip closure.",
+    "url": "https://as1.ftcdn.net/v2/jpg/19/33/42/36/1000_F_1933423638_EZzR1Yp72MfclG6eXllgO4na1fYf45M9.jpg",
+    "category": "clothing",
+    "quantity": 60
+  },
+  {
+    "id": 7,
+    "name": "Smart Self-Watering Planter",
+    "price": 49.99,
+    "description": "Never overwater your plants again. This smart planter monitors soil moisture, temperature, and sunlight levels via a connected app. Built-in reservoir provides up to 2 weeks of automatic watering.",
+    "url": "https://as2.ftcdn.net/v2/jpg/19/50/00/47/1000_F_1950004746_SQj0a1bONabBrdqvhqtDkbfpigy4wylV.jpg",
+    "category": "home",
+    "quantity": 40
+  },
+  {
+    "id": 8,
+    "name": "Design Systems Handbook",
+    "price": 39.99,
+    "description": "A definitive guide to building scalable design systems. Learn how top companies like Airbnb, Google, and Shopify create and maintain consistent, reusable component libraries across large product teams.",
+    "url": "https://as2.ftcdn.net/v2/jpg/19/19/16/81/1000_F_1919168174_dgX0cx5IB3SwUIB3gBH6EWYF6Yt8yj2P.jpg",
+    "category": "books",
+    "quantity": 80
+  }
+]

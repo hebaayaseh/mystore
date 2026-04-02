@@ -1,0 +1,266 @@
+.confirmation-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+  padding: 3rem 2rem;
+}
+
+.confirmation-container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.success-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.checkmark-circle {
+  width: 72px;
+  height: 72px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: #c8a96e;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.confirmation-title {
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.confirmation-sub {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+
+  strong { color: #1a1a1a; }
+}
+
+.order-number-badge {
+  display: inline-block;
+  background: #1a1a1a;
+  color: #c8a96e;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border-radius: 99px;
+}
+
+.confirmation-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease 0.1s both;
+}
+
+.confirmation-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #ece9e3;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f5f3ef;
+
+  svg { color: #c8a96e; }
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .item-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f5f3ef;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .item-info {
+    flex: 1;
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+
+    .item-qty {
+      font-size: 12px;
+      color: #aaa;
+    }
+  }
+
+  .item-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Georgia', serif;
+  }
+}
+
+.order-total {
+  border-top: 1px solid #f5f3ef;
+  padding-top: 1rem;
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #666;
+    padding: 5px 0;
+
+    .free {
+      color: #4caf50;
+      font-weight: 500;
+    }
+  }
+
+  .grand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Georgia', serif;
+    padding-top: 10px;
+    border-top: 1px solid #f5f3ef;
+    margin-top: 6px;
+  }
+}
+
+.side-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+}
+
+.detail-sub {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.delivery-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 100%);
+  border-color: #333;
+
+  .card-title {
+    color: #c8a96e;
+    border-bottom-color: #333;
+  }
+
+  .delivery-days {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0ede8;
+    font-family: 'Georgia', serif;
+    margin-bottom: 4px;
+  }
+
+  .detail-sub {
+    color: #888;
+  }
+}
+
+.confirmation-actions {
+  text-align: center;
+  animation: fadeUp 0.5s ease 0.2s both;
+
+  .continue-btn {
+    display: inline-block;
+    padding: 13px 36px;
+    background: #1a1a1a;
+    color: #f0ede8;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+    margin-bottom: 1.5rem;
+
+    &:hover {
+      background: #c8a96e;
+      color: #1a1a1a;
+    }
+  }
+
+  .support-note {
+    font-size: 13px;
+    color: #aaa;
+
+    a {
+      color: #c8a96e;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .confirmation-grid {
+    grid-template-columns: 1fr;
+  }
+  .side-cards {
+    order: -1;
+  }
+  .confirmation-page {
+    padding: 2rem 1rem;
+  }
+}

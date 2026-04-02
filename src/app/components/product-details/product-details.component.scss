@@ -1,0 +1,257 @@
+.details-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+  padding: 2rem;
+}
+
+.details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  margin-bottom: 2.5rem;
+  text-decoration: none;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #f0ede8;
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 0;
+  color: #888;
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #eee;
+    border-top-color: #1a1a1a;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.error-state {
+  text-align: center;
+  padding: 4rem 0;
+  color: #888;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.detail-image-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ece9e3;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.detail-info {
+  padding: 0.5rem 0;
+}
+
+.category-badge {
+  display: inline-block;
+  background: #f0ede8;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+  border: 1px solid #e5e2dc;
+}
+
+.detail-name {
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.detail-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #c8a96e;
+  font-family: 'Georgia', serif;
+  margin-bottom: 1.5rem;
+}
+
+.detail-description {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.stock-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4caf50;
+  margin-bottom: 2rem;
+
+  .stock-dot {
+    width: 8px;
+    height: 8px;
+    background: #4caf50;
+    border-radius: 50%;
+  }
+}
+
+.purchase-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qty-group {
+  .qty-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .qty-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    width: fit-content;
+
+    .step-btn {
+      width: 42px;
+      height: 42px;
+      background: #f8f7f4;
+      border: none;
+      font-size: 18px;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: background 0.15s;
+
+      &:hover {
+        background: #ece9e3;
+      }
+    }
+
+    .qty-input {
+      width: 54px;
+      height: 42px;
+      border: none;
+      border-left: 1px solid #ddd;
+      border-right: 1px solid #ddd;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      background: #fff;
+
+      &:focus { outline: none; }
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button { -webkit-appearance: none; }
+    }
+  }
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: #1a1a1a;
+  color: #f0ede8;
+  border: 2px solid #1a1a1a;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+
+  &:hover {
+    background: #c8a96e;
+    border-color: #c8a96e;
+    color: #1a1a1a;
+  }
+
+  &.added {
+    background: #4caf50;
+    border-color: #4caf50;
+    color: #fff;
+  }
+}
+
+.view-cart-link {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #c8a96e;
+  }
+}
+
+@media (max-width: 700px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .details-page {
+    padding: 1.5rem 1rem;
+  }
+}

@@ -1,0 +1,36 @@
+<div class="product-card">
+  <a [routerLink]="['/products', product.id]" class="card-image-link">
+    <div class="card-image">
+      <img [src]="product.url" [alt]="product.name" loading="lazy" />
+      <span class="category-tag">{{ categoryLabel }}</span>
+    </div>
+  </a>
+
+  <div class="card-body">
+    <a [routerLink]="['/products', product.id]" class="product-name-link">
+      <h3 class="product-name">{{ product.name }}</h3>
+    </a>
+    <p class="product-desc">{{ product.description }}</p>
+
+    <div class="card-footer">
+      <span class="product-price">${{ product.price.toFixed(2) }}</span>
+
+      <div class="add-controls">
+        <select
+          class="qty-select"
+          [(ngModel)]="selectedQuantity"
+          (ngModelChange)="onQuantityChange($event.toString())">
+          <option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">{{ n }}</option>
+        </select>
+
+        <button class="add-btn" (click)="onAddToCart()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

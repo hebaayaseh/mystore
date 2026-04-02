@@ -1,0 +1,117 @@
+<div class="confirmation-page" *ngIf="order">
+
+  <div class="confirmation-container">
+
+    <!-- Success Icon -->
+    <div class="success-header">
+      <div class="checkmark-circle">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h1 class="confirmation-title">Order Confirmed!</h1>
+      <p class="confirmation-sub">
+        Thank you, <strong>{{ order.firstName }}</strong>! Your order has been placed successfully.
+        A confirmation will be sent to <strong>{{ order.email }}</strong>.
+      </p>
+      <div class="order-number-badge">
+        Order #{{ order.orderNumber }}
+      </div>
+    </div>
+
+    <div class="confirmation-grid">
+
+      <!-- Order Items -->
+      <div class="confirmation-card">
+        <h2 class="card-title">Items Ordered</h2>
+        <div class="order-items">
+          <div class="order-item" *ngFor="let item of order.items">
+            <div class="item-img">
+              <img [src]="item.product.url" [alt]="item.product.name" />
+            </div>
+            <div class="item-info">
+              <p class="item-name">{{ item.product.name }}</p>
+              <p class="item-qty">Qty: {{ item.quantity }}</p>
+            </div>
+            <p class="item-price">${{ (item.product.price * item.quantity).toFixed(2) }}</p>
+          </div>
+        </div>
+
+        <div class="order-total">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>${{ order.total.toFixed(2) }}</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span class="free">Free</span>
+          </div>
+          <div class="total-row grand">
+            <span>Total Paid</span>
+            <span>${{ order.total.toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Details -->
+      <div class="side-cards">
+
+        <!-- Shipping Info -->
+        <div class="confirmation-card">
+          <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Shipping Address
+          </h2>
+          <p class="detail-text">
+            {{ order.firstName }} {{ order.lastName }}<br />
+            {{ order.address }}<br />
+            {{ order.city }}, {{ order.zipCode }}
+          </p>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="confirmation-card">
+          <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+            Payment
+          </h2>
+          <p class="detail-text">{{ maskedCard }}</p>
+          <p class="detail-sub">Charged on {{ formattedDate }}</p>
+        </div>
+
+        <!-- Estimated Delivery -->
+        <div class="confirmation-card delivery-card">
+          <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Estimated Delivery
+          </h2>
+          <p class="delivery-days">3–5 Business Days</p>
+          <p class="detail-sub">Free standard shipping</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="confirmation-actions">
+      <a routerLink="/products" class="continue-btn">
+        Continue Shopping
+      </a>
+      <p class="support-note">
+        Need help? Contact us at <a href="mailto:support&#64;mystore.com">support&#64;mystore.com</a>
+      </p>
+    </div>
+
+  </div>
+</div>

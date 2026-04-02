@@ -1,0 +1,148 @@
+<div class="checkout-page">
+  <div class="checkout-container">
+
+    <div class="page-header">
+      <a routerLink="/cart" class="back-link">← Back to Cart</a>
+      <h1>Checkout</h1>
+    </div>
+
+    <div class="checkout-layout">
+
+      <!-- Form -->
+      <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout-form" novalidate>
+
+        <!-- Contact Info -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="step-num">1</span>
+            Contact Information
+          </h2>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" formControlName="firstName"
+                placeholder="Jane" [class.invalid]="isInvalid('firstName')" />
+              <span class="field-error" *ngIf="isInvalid('firstName')">{{ getError('firstName') }}</span>
+            </div>
+            <div class="form-field">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" formControlName="lastName"
+                placeholder="Smith" [class.invalid]="isInvalid('lastName')" />
+              <span class="field-error" *ngIf="isInvalid('lastName')">{{ getError('lastName') }}</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" formControlName="email"
+              placeholder="jane@example.com" [class.invalid]="isInvalid('email')" />
+            <span class="field-error" *ngIf="isInvalid('email')">{{ getError('email') }}</span>
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="step-num">2</span>
+            Shipping Address
+          </h2>
+          <div class="form-field">
+            <label for="address">Street Address</label>
+            <input id="address" type="text" formControlName="address"
+              placeholder="123 Main Street" [class.invalid]="isInvalid('address')" />
+            <span class="field-error" *ngIf="isInvalid('address')">{{ getError('address') }}</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="city">City</label>
+              <input id="city" type="text" formControlName="city"
+                placeholder="New York" [class.invalid]="isInvalid('city')" />
+              <span class="field-error" *ngIf="isInvalid('city')">{{ getError('city') }}</span>
+            </div>
+            <div class="form-field">
+              <label for="zipCode">Postal Code</label>
+              <input id="zipCode" type="text" formControlName="zipCode"
+                placeholder="10001" [class.invalid]="isInvalid('zipCode')" />
+              <span class="field-error" *ngIf="isInvalid('zipCode')">{{ getError('zipCode') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="step-num">3</span>
+            Payment Details
+          </h2>
+          <div class="form-field">
+            <label for="cardNumber">Card Number</label>
+            <input id="cardNumber" type="text" formControlName="cardNumber"
+              placeholder="1234 5678 9012 3456" maxlength="19"
+              [class.invalid]="isInvalid('cardNumber')"
+              (input)="formatCardNumber($event)" />
+            <span class="field-error" *ngIf="isInvalid('cardNumber')">{{ getError('cardNumber') }}</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="expiryDate">Expiry Date</label>
+              <input id="expiryDate" type="text" formControlName="expiryDate"
+                placeholder="MM/YY" maxlength="5"
+                [class.invalid]="isInvalid('expiryDate')"
+                (input)="formatExpiry($event)" />
+              <span class="field-error" *ngIf="isInvalid('expiryDate')">{{ getError('expiryDate') }}</span>
+            </div>
+            <div class="form-field">
+              <label for="cvv">CVV</label>
+              <input id="cvv" type="text" formControlName="cvv"
+                placeholder="123" maxlength="4"
+                [class.invalid]="isInvalid('cvv')" />
+              <span class="field-error" *ngIf="isInvalid('cvv')">{{ getError('cvv') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Place Order — ${{ cartTotal.toFixed(2) }}</span>
+          <span *ngIf="isSubmitting" class="loading-text">
+            <span class="dot-spinner"></span>
+            Processing...
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-items">
+          <div class="summary-item" *ngFor="let item of cartItems">
+            <div class="summary-item-img">
+              <img [src]="item.product.url" [alt]="item.product.name" />
+              <span class="qty-badge">{{ item.quantity }}</span>
+            </div>
+            <div class="summary-item-info">
+              <p class="summary-item-name">{{ item.product.name }}</p>
+              <p class="summary-item-price">${{ item.product.price.toFixed(2) }}</p>
+            </div>
+            <p class="summary-item-total">${{ (item.product.price * item.quantity).toFixed(2) }}</p>
+          </div>
+        </div>
+
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${{ cartTotal.toFixed(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span class="free-ship">Free</span>
+          </div>
+          <div class="summary-row grand-total">
+            <span>Total</span>
+            <span>${{ cartTotal.toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

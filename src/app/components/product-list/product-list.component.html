@@ -1,0 +1,59 @@
+<div class="product-list-page">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">New arrivals & timeless picks</p>
+      <h1 class="hero-title">Shop Our Collection</h1>
+      <p class="hero-sub">Curated goods, honest prices — discover something you'll love.</p>
+    </div>
+  </section>
+
+  <!-- Notification Toast -->
+  <div class="notification" [class.show]="notification">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    {{ notification }}
+  </div>
+
+  <div class="content-container">
+
+    <!-- Category Filters -->
+    <div class="filters">
+      <button
+        *ngFor="let cat of categories"
+        class="filter-btn"
+        [class.active]="selectedCategory === cat"
+        (click)="filterByCategory(cat)">
+        {{ cat | titlecase }}
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" *ngIf="!isLoading && !errorMessage">
+      <app-product-item
+        *ngFor="let product of filteredProducts"
+        [product]="product"
+        (addToCart)="onProductAdded($event)">
+      </app-product-item>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0">
+      <p>No products found in this category.</p>
+    </div>
+
+  </div>
+</div>
