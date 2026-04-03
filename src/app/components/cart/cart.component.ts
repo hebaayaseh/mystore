@@ -10,7 +10,8 @@ import { CartItem } from '../../models/cart-item.model';
 })
 export class CartComponent implements OnInit, OnDestroy {
   cartItems: CartItem[] = [];
-  private subscription!: Subscription;
+notification = '';
+private subscription!: Subscription;
 
   constructor(private cartService: CartService) {}
 
@@ -25,16 +26,19 @@ export class CartComponent implements OnInit, OnDestroy {
   }
 
   removeItem(productId: number): void {
-    this.cartService.removeFromCart(productId);
+  const item = this.cartItems.find(i => i.product.id === productId);
+  if (item) {
+    this.notification = `"${item.product.name}" removed from cart.`;
+    setTimeout(() => this.notification = '', 3000);
   }
+  this.cartService.removeFromCart(productId);
+}
 
-  updateQuantity(productId: number, event: Event): void {
-    const input = event.target as HTMLSelectElement;
-    const qty = parseInt(input.value, 10);
-    if (qty > 0) {
-      this.cartService.updateQuantity(productId, qty);
-    }
+updateQuantity(productId: number, quantity: number): void {
+  if (quantity > 0) {
+    this.cartService.updateQuantity(productId, quantity);
   }
+}
 
   get cartTotal(): number {
     return this.cartService.getCartTotal();

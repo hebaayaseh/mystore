@@ -322,3 +322,27 @@
   .cart-item { padding: 1rem; gap: 0.75rem; }
   .item-image { width: 60px; height: 60px; }
 }
+.notification {
+  position: fixed;
+  top: 90px;
+  right: 2rem;
+  background: #1a1a1a;
+  color: #f0ede8;
+  border: 1px solid #c8a96e;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 999;
+  transform: translateX(120%);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+
+  svg { color: #e53935; flex-shrink: 0; }
+
+  &.show {
+    transform: translateX(0);
+  }
+}
